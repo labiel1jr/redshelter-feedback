@@ -47,6 +47,9 @@ body::before { content: ""; position: fixed; inset: 0; background: rgba(22, 20, 
 .novas { margin: 0 0 18px; padding-left: 22px; }
 .novas li { margin: 0 0 6px; }
 .novas b { color: #8a2a22; }
+.arte-sec { display: block; width: calc(100% + 44px); margin: -26px -22px 18px; aspect-ratio: 2.36; object-fit: cover; border-radius: 7px 7px 0 0; border-bottom: 3px solid var(--ink); }
+.obrigado .arte-fim { display: block; width: 100%; max-width: 720px; margin: 0 auto 18px; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 0 6px 0 var(--ink); }
+@media (max-width: 560px) { .arte-sec { width: calc(100% + 28px); margin: -24px -14px 16px; } }
 .selo-sec { float: right; width: 48px; height: 48px; margin: -10px -6px 0 8px; }
 
 .q { margin: 20px 0 0; border: 0; padding: 0; min-width: 0; }
@@ -152,6 +155,7 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
   </main>
 
   <main id="thanks" class="obrigado hidden" aria-live="polite">
+    <img class="arte-fim" src="assets/artes/veiculos.webp" alt="">
     <img class="selo" src="assets/ico_ui_check.png" alt="">
     <h2 data-i18n="Entrega feita!">Entrega feita!</h2>
     <p id="thanks-txt" data-i18n="Sua resposta chegou ao abrigo. Obrigado!">Sua resposta chegou ao abrigo. Obrigado!</p>
@@ -179,46 +183,46 @@ const HEROIS = [
 
 // Seções e perguntas. tipo: escolha | escala | nps | heroi | texto | longo
 const SECOES = [
-  { titulo: "Quem é você", sub: "Para entender de onde vem cada resposta.", selo: "ico_ui_runners", perguntas: [
+  { titulo: "Quem é você", arte: "elenco_portao", sub: "Para entender de onde vem cada resposta.", selo: "ico_ui_runners", perguntas: [
     { id: "nome", tipo: "texto", texto: "Seu nome ou apelido", ajuda: "Opcional. Só para eu saber a quem agradecer." },
     { id: "plataforma", tipo: "escolha", texto: "Onde você jogou?", obrig: true, opcoes: ["Navegador (itch.io)", "Celular (Android)", "PC (Windows)", "Mais de um"] },
     { id: "tempo", tipo: "escolha", texto: "Quanto tempo jogou, somando tudo?", opcoes: ["Menos de 15 min", "15 a 30 min", "30 min a 1 h", "Mais de 1 h"] },
     { id: "dia", tipo: "escolha", texto: "Até que dia da campanha você chegou?", obrig: true, opcoes: ["Não passei da primeira corrida", "Dias 1 a 7", "Passei a primeira horda (dia 8)", "Dia 15 ou mais"] },
     { id: "perfil", tipo: "escolha", texto: "Que tipo de jogo você costuma jogar?", opcoes: ["Corrida infinita (Subway Surfers…)", "Sobrevivência e construção", "Os dois", "Quase não jogo"] },
   ]},
-  { titulo: "Primeira impressão", sub: "Os primeiros minutos.", selo: "ico_ui_expedition", perguntas: [
+  { titulo: "Primeira impressão", arte: "carga", sub: "Os primeiros minutos.", selo: "ico_ui_expedition", perguntas: [
     { id: "carregamento", tipo: "escolha", texto: "Quanto tempo o jogo levou para abrir?", ajuda: "Na versão do navegador, a primeira abertura é a mais lenta.", opcoes: ["Rápido", "Demorou, mas esperei", "Quase desisti", "Não abriu"] },
     { id: "entendeu", tipo: "escala", texto: "Deu para entender o que fazer logo na primeira corrida?", ends: ["Nada", "Tudo"] },
     { id: "confuso", tipo: "longo", texto: "O que ficou confuso ou você só descobriu tarde demais?" },
   ]},
-  { titulo: "A corrida", sub: "1 = não gostei · 5 = gostei muito", selo: "ico_ui_expedition", perguntas: [
+  { titulo: "A corrida", arte: "corrida", sub: "1 = não gostei · 5 = gostei muito", selo: "ico_ui_expedition", perguntas: [
     { id: "controles", tipo: "escala", texto: "Os controles (trocar de faixa, pular, deslizar, atirar, faca)" },
     { id: "combate", tipo: "escala", texto: "Lutar com os zumbis (tiro, faca, agarrada)" },
     { id: "veiculos", tipo: "escala", texto: "Os veículos (skate, bicicleta, moto, furgão…)", extra: "Não peguei nenhum" },
     { id: "municao", tipo: "escolha", texto: "A munição foi suficiente?", opcoes: ["Sobrou", "Na medida", "Faltou", "Não reparei"] },
     { id: "dificuldade", tipo: "escolha", texto: "No geral, as corridas foram…", opcoes: ["Fáceis demais", "Na medida", "Difíceis demais", "Injustas (morri sem entender)"] },
   ]},
-  { titulo: "O abrigo e a defesa", sub: "O que acontece entre as corridas.", selo: "ico_ui_build", perguntas: [
+  { titulo: "O abrigo e a defesa", arte: "portao", sub: "O que acontece entre as corridas.", selo: "ico_ui_build", perguntas: [
     { id: "abrigo", tipo: "escala", texto: "Construir e melhorar o abrigo", ends: ["Chato", "Divertido"] },
     { id: "defesa", tipo: "escala", texto: "A defesa contra a horda (vista de cima, cartas, tiros)", extra: "Não cheguei à horda" },
     { id: "abrigo_confuso", tipo: "texto", texto: "Algo no abrigo ou na defesa que você não entendeu?" },
   ]},
-  { titulo: "Os corredores", sub: "Toque no retrato.", selo: "ico_ui_runners", perguntas: [
+  { titulo: "Os corredores", arte: "elenco_ultima_linha", sub: "Toque no retrato.", selo: "ico_ui_runners", perguntas: [
     { id: "favorito", tipo: "heroi", texto: "Seu corredor favorito" },
     { id: "favorito_por_que", tipo: "texto", texto: "Por quê?", ajuda: "A habilidade, o visual, o jeito dele…" },
     { id: "trocou_corredor", tipo: "escolha", texto: "Você chegou a correr com um sobrevivente resgatado?", opcoes: ["Sim, várias vezes", "Uma vez", "Não sabia que dava", "Não resgatei ninguém"] },
   ]},
-  { titulo: "Arte e som", sub: "1 = não gostei · 5 = gostei muito", selo: "ico_ui_heart", perguntas: [
+  { titulo: "Arte e som", arte: "abrigo_noite", sub: "1 = não gostei · 5 = gostei muito", selo: "ico_ui_heart", perguntas: [
     { id: "arte", tipo: "escala", texto: "A arte (personagens, cidade, céu, ícones)" },
     { id: "musica", tipo: "escala", texto: "A música e os sons", extra: "Joguei sem som" },
     { id: "arte_comentario", tipo: "texto", texto: "Alguma arte ou tela que ficou estranha?" },
   ]},
-  { titulo: "Problemas", sub: "Bugs, travamentos, lentidão.", selo: "ico_ui_shield", perguntas: [
+  { titulo: "Problemas", arte: "agarrada", sub: "Bugs, travamentos, lentidão.", selo: "ico_ui_shield", perguntas: [
     { id: "bug", tipo: "escolha", texto: "Encontrou algum erro ou travamento?", opcoes: ["Não", "Sim"] },
     { id: "bug_desc", tipo: "longo", texto: "O que aconteceu, em qual tela e o que você tinha feito antes?", se: ["bug", "Sim"] },
     { id: "fluidez", tipo: "escolha", texto: "O jogo rodou liso no seu aparelho?", opcoes: ["Liso", "Engasgou às vezes", "Lento o tempo todo"] },
   ]},
-  { titulo: "A pergunta final", sub: "As que mais importam.", selo: "ico_ui_notification", perguntas: [
+  { titulo: "A pergunta final", arte: "extracao", sub: "As que mais importam.", selo: "ico_ui_notification", perguntas: [
     { id: "nps", tipo: "nps", texto: "De 0 a 10, quanto você recomendaria o Red Shelter a um amigo?", obrig: true },
     { id: "mudaria", tipo: "longo", texto: "Se você pudesse mudar uma coisa no jogo, o que seria?" },
     { id: "gostou", tipo: "longo", texto: "E o que você mais gostou?" },
@@ -310,6 +314,8 @@ function montar() {
   f.replaceChildren();
   for (const s of SECOES) {
     const sec = el("section", { class: "cartaz" });
+    // Ilustração do jogo no topo de cada seção (telas de carregamento, 2026-12).
+    if (s.arte) sec.append(el("img", { class: "arte-sec", src: `assets/artes/${s.arte}.webp`, alt: "", loading: "lazy" }));
     sec.append(el("img", { class: "selo-sec", src: `assets/${s.selo}.png`, alt: "" }), el("h2", {}, T(s.titulo)), el("p", { class: "sub" }, T(s.sub)));
     if (s.lista) {
       const ul = el("ul", { class: "novas" });
