@@ -129,6 +129,7 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
 .langs { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 8px; }
 .langs a { color: var(--text); text-decoration: none; padding: 3px 10px; border-radius: 6px; background: rgba(0,0,0,.55); font-size: 14px; font-weight: 700; }
 .langs a[aria-current="true"] { background: var(--amber); color: var(--ink); }
+.langs select { color: var(--text); background: rgba(0,0,0,.65); border: 1px solid rgba(255,255,255,.25); border-radius: 6px; padding: 4px 8px; font-size: 14px; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -438,14 +439,19 @@ document.getElementById("again").addEventListener("click", () => {
 });
 
 function traduzirPagina() {
-  document.documentElement.lang = { en: "en", es: "es", pt: "pt-BR" }[LANG];
+  document.documentElement.lang = { en: "en", es: "es", pt: "pt-BR", fr: "fr", de: "de", it: "it", ru: "ru", zh: "zh-Hans", ja: "ja", ko: "ko" }[LANG];
   document.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = T(n.getAttribute("data-i18n")); });
   document.querySelectorAll("[data-i18n-html]").forEach(n => { n.innerHTML = T(n.getAttribute("data-i18n-html")); });   // texto fixo da página
+  // 10 idiomas não cabem em botões no topo do celular: lista de seleção.
   const nav = document.getElementById("langs");
-  for (const [code, nome] of [["pt", "Português"], ["en", "English"], ["es", "Español"]]) {
-    const q = new URLSearchParams(location.search); q.set("lang", code);
-    nav.append(el("a", { href: "?" + q.toString(), "aria-current": String(code === LANG) }, nome));
+  const sel = el("select", { "aria-label": "Idioma / Language" });
+  for (const [code, nome] of [["pt", "Português"], ["en", "English"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"], ["ru", "Русский"], ["zh", "中文"], ["ja", "日本語"], ["ko", "한국어"]]) {
+    const o = el("option", { value: code }, nome);
+    if (code === LANG) o.selected = true;
+    sel.append(o);
   }
+  sel.addEventListener("change", () => { const q = new URLSearchParams(location.search); q.set("lang", sel.value); location.search = q.toString(); });
+  nav.append(sel);
 }
 
 traduzirPagina();
