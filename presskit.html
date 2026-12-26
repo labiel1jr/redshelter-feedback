@@ -34,12 +34,14 @@ ul { padding-left: 22px; }
 .video { position: relative; aspect-ratio: 16 / 9; border: 3px solid #000; border-radius: 10px; overflow: hidden; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-.shots a { display: block; border: 3px solid #000; border-radius: 8px; overflow: hidden; background: #000; }
-.shots img { display: block; width: 100%; height: auto; }
+.shots figure > a { display: block; border: 3px solid #000; border-radius: 8px; overflow: hidden; background: #000; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 4px; }
-.char { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
-.char figure { margin: 0; text-align: center; font-size: 14px; }
-.char img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border: 3px solid #000; border-radius: 8px; background: #3a3446; }
+.shots figure, .char figure { margin: 0; }
+.char { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px 12px; }
+.char img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 3px solid #000; border-radius: 8px; }
+.char figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; }
+.char strong { color: var(--text); font-size: 18px; }
 footer { margin-top: 48px; color: var(--muted); font-size: 14px; text-align: center; }
 @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
 </style>
@@ -60,7 +62,7 @@ footer { margin-top: 48px; color: var(--muted); font-size: 14px; text-align: cen
       <dt>Engine</dt><dd>Godot 4.7</dd>
       <dt>Genre</dt><dd>Survival runner with base building and horde defense</dd>
       <dt>Play</dt><dd><a href="https://labiel1.itch.io/red-shelter">labiel1.itch.io/red-shelter</a></dd>
-      <dt>Trailer</dt><dd><a href="https://youtu.be/0JLS-CftBtM">youtu.be/0JLS-CftBtM</a></dd>
+      <dt>Trailer</dt><dd><a href="https://youtu.be/TbGu2y6ZPzk">youtu.be/TbGu2y6ZPzk</a></dd>
       <dt>Contact</dt><dd>Comments on the <a href="https://labiel1.itch.io/red-shelter">itch.io page</a></dd>
     </dl>
     <div>
@@ -81,30 +83,50 @@ footer { margin-top: 48px; color: var(--muted); font-size: 14px; text-align: cen
   </div>
 
   <h2>Trailer</h2>
-  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/0JLS-CftBtM" title="Red Shelter trailer" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/TbGu2y6ZPzk" title="Red Shelter trailer" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 
-  <h2>Screenshots &amp; clips</h2>
-  <div class="shots" id="shots">
-    <figure><a href="presskit/capa_1920x1080.jpg"><img src="presskit/capa_1920x1080.jpg" alt="Key art: Duda on the demolition van" loading="lazy"></a><figcaption>Key art (1920×1080)</figcaption></figure>
-    <figure><a href="presskit/corrida.gif"><img src="presskit/corrida.jpg" alt="A run through the neighborhood" loading="lazy"></a><figcaption>The run (GIF)</figcaption></figure>
-    <figure><a href="presskit/van_horda.gif"><img src="presskit/van_horda.jpg" alt="The demolition van smashing through zombies" loading="lazy"></a><figcaption>The demolition van (GIF)</figcaption></figure>
-    <figure><a href="presskit/defesa.gif"><img src="presskit/defesa.jpg" alt="Top-down horde defense" loading="lazy"></a><figcaption>Horde defense (GIF)</figcaption></figure>
-    <figure><a href="presskit/corredores.gif"><img src="presskit/corredores.jpg" alt="Runner select screen" loading="lazy"></a><figcaption>Runner select (GIF)</figcaption></figure>
-    <figure><a href="presskit/tempestade.gif"><img src="presskit/tempestade.jpg" alt="A rainy run" loading="lazy"></a><figcaption>Storm run (GIF)</figcaption></figure>
+  <h2>Bosses</h2>
+  <div class="shots">
+    <figure><a href="presskit/boss_giant.jpg"><img src="presskit/boss_giant.gif" alt="The Giant chasing Duda through the port" loading="lazy"></a><figcaption>The Giant, the port · <a href="presskit/boss_giant.gif">GIF</a></figcaption></figure>
+    <figure><a href="presskit/boss_arsonist.jpg"><img src="presskit/boss_arsonist.gif" alt="The Arsonist in a burning street" loading="lazy"></a><figcaption>The Arsonist, the village on fire · <a href="presskit/boss_arsonist.gif">GIF</a></figcaption></figure>
+    <figure><a href="presskit/boss_alligator.jpg"><img src="presskit/boss_alligator.jpg" alt="A giant alligator on the beachfront" loading="lazy"></a><figcaption>The Alligator, the beach</figcaption></figure>
+    <figure><a href="presskit/boss_king.jpg"><img src="presskit/boss_king.jpg" alt="A zombie carnival king on a parade float" loading="lazy"></a><figcaption>The Block Party King, the parade</figcaption></figure>
+    <figure><a href="presskit/boss_spider.jpg"><img src="presskit/boss_spider.jpg" alt="A giant spider in a subway station" loading="lazy"></a><figcaption>The Subway Spider, the metro</figcaption></figure>
+    <figure><a href="presskit/boss_plant.jpg"><img src="presskit/boss_plant.jpg" alt="A carnivorous plant in an overgrown park" loading="lazy"></a><figcaption>The Plant, the park</figcaption></figure>
+    <figure><a href="presskit/boss_nurse.jpg"><img src="presskit/boss_nurse.jpg" alt="A giant zombie nurse in a hospital ward" loading="lazy"></a><figcaption>The Nurse, the closed ward</figcaption></figure>
+    <figure><a href="presskit/colossus.jpg"><img src="presskit/colossus.gif" alt="Duda running on top of a colossus" loading="lazy"></a><figcaption>Running on a colossus · <a href="presskit/colossus.gif">GIF</a></figcaption></figure>
   </div>
-  <p><a href="presskit/red_shelter_presskit.zip">Download everything (zip)</a> — key art, logo, screenshots and GIFs.</p>
+
+  <h2>Gameplay</h2>
+  <div class="shots">
+    <figure><a href="presskit/run.jpg"><img src="presskit/run.gif" alt="A run through the neighborhood, with the game interface" loading="lazy"></a><figcaption>The run · <a href="presskit/run.gif">GIF</a></figcaption></figure>
+    <figure><a href="presskit/burning_village.jpg"><img src="presskit/burning_village.gif" alt="Hydrants and burning houses" loading="lazy"></a><figcaption>The burning village: run through hydrants to put out the fire · <a href="presskit/burning_village.gif">GIF</a></figcaption></figure>
+    <figure><a href="presskit/horde_defense.jpg"><img src="presskit/horde_defense.jpg" alt="Horde defense with traps and barricades" loading="lazy"></a><figcaption>Horde defense</figcaption></figure>
+    <figure><a href="presskit/gate_night.jpg"><img src="presskit/gate_night.jpg" alt="Survivors shooting the horde from behind the gate" loading="lazy"></a><figcaption>Holding the gate</figcaption></figure>
+    <figure><a href="presskit/shelter.jpg"><img src="presskit/shelter.jpg" alt="The shelter with every building" loading="lazy"></a><figcaption>The shelter</figcaption></figure>
+    <figure><a href="presskit/runner_select.jpg"><img src="presskit/runner_select.jpg" alt="Runner select screen" loading="lazy"></a><figcaption>Runner select</figcaption></figure>
+    <figure><a href="presskit/demolition_van.jpg"><img src="presskit/demolition_van.jpg" alt="The demolition van smashing through crates" loading="lazy"></a><figcaption>The demolition van</figcaption></figure>
+    <figure><a href="presskit/hospital.jpg"><img src="presskit/hospital.jpg" alt="A fight inside the hospital" loading="lazy"></a><figcaption>The hospital</figcaption></figure>
+  </div>
+
+  <h2>Key art</h2>
+  <div class="shots">
+    <figure><a href="presskit/capa_1920x1080.jpg"><img src="presskit/capa_1920x1080.jpg" alt="Key art: Duda on the demolition van" loading="lazy"></a><figcaption>Key art</figcaption></figure>
+    <figure><a href="presskit/cast_1920x1080.jpg"><img src="presskit/cast_1920x1080.jpg" alt="The nine runners, bosses and colossi" loading="lazy"></a><figcaption>The cast</figcaption></figure>
+  </div>
+  <p>Click any image for the 1920 px version. <a href="presskit/red_shelter_presskit.zip">Download everything (zip)</a>: key art, logo, screenshots, GIFs and character art.</p>
 
   <h2>The runners</h2>
   <div class="char">
-    <figure><img src="assets/corredores/duda.webp" alt="">Duda<br><small>Courier</small></figure>
-    <figure><img src="assets/corredores/iris.webp" alt="">Íris<br><small>Doctor</small></figure>
-    <figure><img src="assets/corredores/sergio.webp" alt="">Sérgio<br><small>Doctor</small></figure>
-    <figure><img src="assets/corredores/karina.webp" alt="">Karina<br><small>Engineer</small></figure>
-    <figure><img src="assets/corredores/hugo.webp" alt="">Hugo<br><small>Engineer</small></figure>
-    <figure><img src="assets/corredores/olga.webp" alt="">Olga<br><small>Farmer</small></figure>
-    <figure><img src="assets/corredores/joao.webp" alt="">João<br><small>Farmer</small></figure>
-    <figure><img src="assets/corredores/rita.webp" alt="">Rita<br><small>Soldier</small></figure>
-    <figure><img src="assets/corredores/vitor.webp" alt="">Vítor<br><small>Soldier</small></figure>
+    <figure><a href="presskit/runners/duda.jpg"><img src="presskit/runners/duda.jpg" alt="Duda, courier" loading="lazy" style="object-position:54% 50%"></a><figcaption><strong>Duda</strong> · Courier<br>Knows every alley in the city. Each rescue is just another delivery.</figcaption></figure>
+    <figure><a href="presskit/runners/iris.jpg"><img src="presskit/runners/iris.jpg" alt="Íris, doctor" loading="lazy" style="object-position:62% 50%"></a><figcaption><strong>Íris</strong> · Doctor<br>Ran the emergency room for 25 years. Nobody argues with her.</figcaption></figure>
+    <figure><a href="presskit/runners/sergio.jpg"><img src="presskit/runners/sergio.jpg" alt="Sérgio, doctor" loading="lazy" style="object-position:36% 50%"></a><figcaption><strong>Sérgio</strong> · Doctor<br>Surgical resident who never lets go of his coffee flask.</figcaption></figure>
+    <figure><a href="presskit/runners/karina.jpg"><img src="presskit/runners/karina.jpg" alt="Karina, engineer" loading="lazy" style="object-position:42% 50%"></a><figcaption><strong>Karina</strong> · Engineer<br>Got the generator running with parts from three cars.</figcaption></figure>
+    <figure><a href="presskit/runners/hugo.jpg"><img src="presskit/runners/hugo.jpg" alt="Hugo, engineer" loading="lazy" style="object-position:34% 50%"></a><figcaption><strong>Hugo</strong> · Engineer<br>Builds a radio out of any electronic junk.</figcaption></figure>
+    <figure><a href="presskit/runners/olga.jpg"><img src="presskit/runners/olga.jpg" alt="Olga, farmer" loading="lazy" style="object-position:48% 50%"></a><figcaption><strong>Olga</strong> · Farmer<br>To her, the apocalypse is just another drought.</figcaption></figure>
+    <figure><a href="presskit/runners/joao.jpg"><img src="presskit/runners/joao.jpg" alt="João, farmer" loading="lazy" style="object-position:44% 50%"></a><figcaption><strong>João</strong> · Farmer<br>Gentle giant who hums while he weeds.</figcaption></figure>
+    <figure><a href="presskit/runners/rita.jpg"><img src="presskit/runners/rita.jpg" alt="Rita, firefighter" loading="lazy" style="object-position:50% 50%"></a><figcaption><strong>Rita</strong> · Firefighter<br>Protects anyone nearby.</figcaption></figure>
+    <figure><a href="presskit/runners/vitor.jpg"><img src="presskit/runners/vitor.jpg" alt="Vítor, soldier" loading="lazy" style="object-position:18% 50%"></a><figcaption><strong>Vítor</strong> · Soldier<br>Grumpy watchman who set up the gate shifts.</figcaption></figure>
   </div>
 
   <h2>Credits</h2>
